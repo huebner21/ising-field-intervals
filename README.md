@@ -2,7 +2,9 @@
 
 K. Hübner · [ORCID](https://orcid.org/0009-0001-6425-9527)
 
-[Read the paper](Paper/Field-intervals.pdf) · [TeX source](Paper/main.tex)
+[Hexagon record](https://hexagonmath.org/2612.06063) · [Read the paper](Paper/Field-intervals.pdf) · [TeX source](Paper/main.tex)
+
+Section 3.3 connects the moment bound to the optimizer in [An exact extremal polynomial for the multigrid V-cycle bound of Lottes](https://hexagonmath.org/2612.06031v1). See the [Lean proof of the connection](Bridge/README.md).
 
 Theorem 1 gives a finite stopping rule for enclosing the zero-field critical coupling of the nearest-neighbour ferromagnet from a high-field expansion. On the simple-cubic lattice the width is below $0.9(N+1)^{-2/5}$ given the first $N$ exact nonconstant coefficient polynomials of $m/\tanh h$ in $\operatorname{sech}^2 h$. The bound measures the highest available order. It excludes the cost of generating the polynomials.
 
