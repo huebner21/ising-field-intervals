@@ -1,0 +1,4 @@
+'Bridge.transform_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.quotient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.transform_optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.unique' depends on axioms: [propext, Classical.choice, Quot.sound]

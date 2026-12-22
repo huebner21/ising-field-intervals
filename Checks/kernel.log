@@ -1,0 +1,14 @@
+Exact reciprocal-error identities checked for L=2..24 and c=1/3,1,3
+Width ratio below 168088103/187200000 + .002 < 9/10 including bisection and rounding
+Width strictly below 1/1000 sufficient N 24300000
+Width strictly below 1/1000000 sufficient N 768433471420916
+Exact rational kernel identities checked L=2..37,48,64,100
+Matching-moment example L=2, w=1/3, x1 = 7/16 limiting ratio 27/32
+Cubic bisection verified on endpoint, equality and crossing cases
+Rational endpoint checks passed. First L in large-order branch: 1183
+N=34 starting interval rounded outwards: 14191/70000 22129/87500
+N=34 extra bisection check, y_A = 3739/8448 y_B = 22433/50688
+N=34 y 9/20 m+ upper (ceil x 1e10) 5366090831 Kc lower (floor x 1e10) 1684513793
+N=34 y 47/100 m+ upper (ceil x 1e10) 3994222457 Kc lower (floor x 1e10) 1730449615
+N=34 y 12/25 m+ upper (ceil x 1e10) 3395077012 Kc lower (floor x 1e10) 1725934524
+N=34 y 49/100 m+ upper (ceil x 1e10) 2889475141 Kc lower (floor x 1e10) 1707304764

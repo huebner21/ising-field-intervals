@@ -1,0 +1,7 @@
+Exact trial activities (3739/8448, 22433/50688)
+y = 9/20, ceiling of 10^10 U = 5366090831
+y = 47/100, ceiling of 10^10 U = 3994222457
+y = 12/25, ceiling of 10^10 U = 3395077012
+y = 49/100, ceiling of 10^10 U = 2889475141
+Short-order branch passed for N = 34
+Switch at L = 1183 and synthetic rational branch at L = 2000 passed

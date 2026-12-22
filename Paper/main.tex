@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\ifdefined\pdfinterwordspaceon\pdfinterwordspaceon\fi
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath,microtype}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{deep}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={K. Hübner},pdftitle={Critical intervals from field moments of the Ising model}]{hyperref}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{deep}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Critical intervals from Ising field moments}
+\fancyhead[R]{\small\color{deep}K. H\"ubner}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\atanh}{\operatorname{arctanh}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexcite}[1]{\href{https://hexagonmath.org/#1}{Hexagon:#1}}
+\newcommand{\doiref}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\allowdisplaybreaks
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\LARGE\color{ink}\bfseries Critical intervals from field moments\\[3pt]of the Ising model\par}
+\vspace{10pt}
+\noindent{\large\bfseries K. H\"ubner}\quad
+{\small\href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}
+\quad\textbar\quad
+\href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
+\vspace{10pt}
+\begin{abstract}
+How accurately can a finite high-field expansion locate a phase transition at zero field? For the nearest-neighbour Ising ferromagnet on the simple-cubic lattice, we turn the first $N$ nonconstant coefficients of the normalized magnetization $m/\tanh h$ in powers of $\operatorname{sech}^2 h$ into a certified interval for the critical coupling $K_c$. Given these coefficients as exact polynomials in $\exp(-4K)$, we obtain a width below $0.9(N+1)^{-2/5}$. The proof gives rates in every higher dimension as well and assumes no critical exponents.
+
+A single weighted sum bounds the magnetization from above and the subcritical susceptibility from below. Together they control how far the critical coupling can lie on either side of a trial value. At one subcritical coupling, 34 published coefficients give a susceptibility lower bound above $13.61$ with these weights, compared with less than $5.09$ by direct summation. At this order the guaranteed interval for $K_c$ is still the starting bracket.
+
+The coefficients are moments of a probability law. We find the sharp factor relating the two bounds at each field over all laws on $[0,1]$ with $\int(1-x)^{-1}\,d\mu<\infty$. No nonlinear function of the same moments improves it uniformly. We characterize exactly when imposing the bound $m\le1$ at one auxiliary field permits a strictly better linear rule.
+\end{abstract}
+
+\section{What can be certified with \texorpdfstring{$N$}{N} field moments?}
+
+Consider the nearest-neighbour Ising ferromagnet on $\Z^d$, $d\ge3$, with weight
+\[
+ \exp\left(K\sum_{\{i,j\}}\sigma_i\sigma_j+h\sum_i\sigma_i\right),
+ \qquad \sigma_i\in\{-1,1\},\quad K\ge0.
+\]
+Every unordered bond occurs once. Write $m(K,h)$ for the thermodynamic magnetization at $h>0$, $m_+(K)$ for its right limit at zero field, and $K_c=\inf\{K:m_+(K)>0\}$. Our data are the polynomials $a_1,\dots,a_N$ in the expansion
+\begin{equation}\label{data}
+ m(K,h)/w=\sum_{j\ge0}a_j(y)s^j,\qquad
+ w=\tanh h,\quad s=1-w^2,\quad y=\e^{-4K},\quad a_0=1 .
+\end{equation}
+We use the entire coefficient polynomials, which allow evaluation at any coupling. In the cubic case these are the $A_j(K)$ of \cite[Section~6.2, Corollary~7]{Spin}. There, normalized single rows converge to a distribution whose support starts at $K_c$. Weak convergence alone gives no error bound for locating that endpoint. Here we combine the rows to control the error at finite order.
+
+\begin{thm}\label{interval}
+Set $L=N+1$, $N\ge1$. There is a finite construction from \eqref{data} of a closed interval $I_N$ containing $K_c$ with
+\[
+ |I_N|\ \begin{cases}
+ <(9/10)L^{-2/5}, & d=3,\\
+ =O(((1+\log L)/L)^{2/3}), & d=4,\\
+ =O_d(L^{-2/3}), & d>4 .
+ \end{cases}
+\]
+Sections~\ref{sec:bracket} and~\ref{round} give the cubic algorithm. It uses $O(\log L)$ sign tests at rational values of $y$, followed by evaluation of logarithms and radicals.
+\end{thm}
+
+\paragraph{How the interval works.}
+At a trial coupling we evaluate one linear combination of the rows. It bounds magnetization from above at a field of order $1/L$ and, after rescaling, susceptibility from below in the disordered phase. The first bound excludes couplings too far above $K_c$, the second excludes couplings too far below it. Balancing these two errors sets the threshold for a sign test. The test works even if the combination is nonmonotone in $K$. Section~\ref{sec:use} shows what it gives with the available data. The rates measure the highest input order and exclude the cost of generating the rows.
+
+\paragraph{Relation to previous work.}
+The field moments go back to Bessis, Drouffe and Moussa \cite{BDM,Moussa}. Li, Li, Qi and Sun \cite[Theorems~8.1--8.2]{LLQS} already use multiple rows. Their (8.4) bounds magnetization at $w=L^{-1/2}$ by $L^{-1/2}\sum_{j<L}a_j$. Their adjusted root gives a lower bound on $K_c$ and the bounds converge in the limit. Hou \cite{HouI} gives two-sided intervals from a \emph{single} row, with width bounds $O(N^{-1/5})$, $O(N^{-1/3}(1+\log N)^{2/3})$ and $O_d(N^{-1/3})$ in dimensions three, four and above four, respectively.
+
+The powers in Theorem~\ref{interval} also follow by combining Hou's pressure quadrature with his critical field estimate \cite{HouI,HouQ,HouP}. We give that deduction in Section~\ref{sec:outrate}. Our construction obtains an explicit cubic constant and rational endpoints by a different argument using only subcritical susceptibility and an ordered-phase bound. Its approximation step solves a two-sided polynomial problem exactly. Theorems~\ref{optimal} and~\ref{nonlinear} give the sharp fixed-field factor and explicit laws witnessing its necessity. Proposition~\ref{prop:bounded} shows how one physical constraint changes that answer. None of these sharpness statements sets a lower limit on the width of Ising intervals.
+
+\section{One polynomial for both sides of the transition}\label{sec:one}
+
+On tori of even side length, pair the conjugate Lee--Yang zeros $\e^{\pm i\vartheta}$ in the field activity $z=\e^{-2h}$ \cite{LY}. The contribution per zero to the magnetization, averaged over such a pair, is
+\[
+ \frac{1-z^2}{1-2z\cos\vartheta+z^2}=
+ R_w(x):=\frac{w}{1-(1-w^2)x},\qquad x=\cos^2(\vartheta/2).
+\]
+The folded empirical measures on $[0,1]$ have subsequential limits. At positive field the magnetization converges by uniqueness \cite[Chapter~3]{FV}, so the limiting transforms agree. Expanding at $s=0$ gives all moments, which determine a measure on $[0,1]$ by polynomial density. Thus for a probability measure $\mu_K$,
+\begin{equation}\label{law}
+ m(K,h)=\int R_w(x)\,\dd\mu_K(x),\qquad
+ a_j(y)=\int x^j\,\dd\mu_K(x).
+\end{equation}
+In Moussa's notation \cite[pp.~315--316, (29)--(36), (42)--(43)]{Moussa}, the coordination number is $2d$, $v=s$, $x_{\rm M}=\e^{-2K}$ and $a_j(y)=2\mu_j(x_{\rm M})$ with $y=x_{\rm M}^2$. The polynomial degree and the factor $(1-y)^j$ are already recorded there, with credit to \cite{BDM}. See also \cite{VTB} on the Lee--Yang measure and \cite[Lemma~12.9]{Wat} for the rooted finite-graph version.
+
+For completeness, after removing the all-plus term of the partition function a set of $r$ flipped sites with $e$ internal bonds contributes $z^r y^{dr-e}$. Give sites separate activities. In the formal logarithm only monomials with connected support remain, since restriction to disconnected supports factors the partition function. A degree-$r$ term uses at most $r$ sites, counting repetitions, and has degree at most $dr$ in $y$. Rooting a marked activity and dividing by volume therefore gives stabilized coefficients on tori of side greater than $2r+2$. Logarithmic differentiation and the triangular substitution $z=(1-\sqrt{1-s})/(1+\sqrt{1-s})$ give rational polynomials $a_j$ of degree at most $dj$. The weak limit above identifies them with the moments in \eqref{law}.
+
+For $K<K_c$ write $X=\chi(K)=\sum_x\la\sigma_0\sigma_x\ra_{K,0}$. It is finite by sharpness \cite{DCT}. The GHS inequality \cite{GHS} in finite free boxes gives $m(K,h)\le hX$ in the limit by concavity, since the finite zero-field slope is bounded by $X$ by Griffiths monotonicity \cite{GKS}. Divide by $w$ in \eqref{law} and let $h\downarrow0$ to obtain $\int (1-x)^{-1}\dd\mu_K(x)\le X$.
+
+Let $P$ be a polynomial of degree at most $L-1$ satisfying
+\begin{equation}\label{poly}
+ P(x)\ge R_w(x),\qquad (1-x)P(x)\le C\qquad(0\le x\le1).
+\end{equation}
+For $U(K)=\sum_{j=0}^{L-1} [x^j]P(x)\,a_j(y)$ the two resulting estimates are
+\begin{equation}\label{both}
+ m_+(K)\le m(K,h)\le U(K),\qquad
+ U(K)\le C X\quad (K<K_c).
+\end{equation}
+The polynomial may have signed coefficients. We never assume monotonicity of $U$ in $K$.
+
+To compare with Hou \cite{HouQ,HouP}, let $D=T_L(2/s-1)=\cosh(2Lh)$ with $T_L$ the first-kind Chebyshev polynomial. His lower polynomial is $R_w(x)(D-T_L(2x-1))/(D+1)$. Multiplication by $(D+1)/(D-1)$ gives an upper polynomial bounded by $\coth^2(Lh)R_w(x)$. In both cases the pole cancels. With $w=1/L$ we obtain \eqref{poly} with $C<7/(4L)$ since $Lh>1$ and $\cosh2>11/3$. This gives the same order $1/L$ needed for the rate proof, with a larger constant than the sharp construction below.
+
+\section{An exact extremal problem}\label{sec:opt}
+
+\begin{thm}\label{optimal}
+For $L\ge2$ and $0<w\le1$ let $C_L(w)$ be the infimum of $C$ in \eqref{poly} over real polynomials of degree at most $L-1$. Then
+\begin{equation}\label{min}
+ C_L(w)=\frac{w}{\sin^2(\min\{L\arcsin w,\pi/2\})}.
+\end{equation}
+A minimizer exists for every $w$. It is unique exactly when $w\le w_0=\sin(\pi/(2L))$. For $w\le w_0$ it has rational coefficients whenever $w$ is rational.
+\end{thm}
+
+\begin{proof}
+Put $\theta=\arcsin w$ and first assume $0<L\theta<\pi/2$. Write $s=1-w^2$, $c=\tan\theta\tan(L\theta)$ and $D=w^2+c^2s$. For $v=1-sx$ and $r=\arcsin\sqrt v$ let
+\[
+ H(v)=\big(\sqrt v\cos(Lr)+c\sqrt{1-v}\sin(Lr)\big)^2,\quad
+ F(x)=\frac{w^2H(v)}{Dv},\quad P_*(x)=\frac{wD}{c^2s}\frac{1-F(x)}{1-x}.
+\]
+Using $T_L$ and the second-kind Chebyshev polynomial $U_{L-1}$, with $t=1-2v$, yields
+\begin{align*}
+ c&=\frac{2w^2 U_{L-1}(1-2w^2)}{1+T_L(1-2w^2)},\\
+ H(v)&=\tfrac12\left[v(1+T_L(t))+c^2(1-v)(1-T_L(t))\right]
+              +2cv(1-v)U_{L-1}(t).
+\end{align*}
+In particular $\deg H\le L+1$ and $H(0)=0$. Cauchy--Schwarz gives $0\le H(v)\le v+c^2(1-v)$, with equality in the upper bound at $v=w^2$ since $c\sqrt{s}/w=\tan(L\theta)$. Thus $F(1)=1$ and both apparent poles cancel. We have $\deg P_*\le L-1$. Moreover
+\[
+ 1-F(x)\ge\frac{c^2(v-w^2)}{Dv}=\frac{c^2s(1-x)}{Dv}.
+\]
+This gives the lower constraint of \eqref{poly}. The upper one follows from $F\ge0$ with $C=wD/(c^2s)=w/\sin^2(L\theta)$.
+
+For optimality let $r$ increase from $\theta$ to $\pi/2$. The phase
+\[
+ \phi(r)=Lr-\arctan(c\cot r)
+\]
+increases strictly from zero to $L\pi/2$. We have $H(v)=(v+c^2(1-v))\cos^2\phi(r)$. Denote by $x_k$ the point corresponding to $\phi=k\pi/2$, so $1=x_0>x_1>\cdots>x_L=0$. At each odd $k$ the upper constraint is attained. At every even $k$ we have $P_*(x_k)=R_w(x_k)$. Indeed for $x<1$,
+\[
+ P_*(x)-R_w(x)=\frac{w^3(v+c^2(1-v))\sin^2\phi(r)}{c^2s v(1-x)}.
+\]
+This tends to zero at $x=1$ since $\phi$ there is smooth in $x$ and vanishes.
+
+If another feasible polynomial $P$ has cost no greater than $C$, then $P-P_*$ is nonnegative at the even points and nonpositive at the odd points. The signs in the interpolation identity
+\[
+ 0=[x^L](P-P_*)=\sum_{k=0}^L
+       \frac{P(x_k)-P_*(x_k)}{\prod_{j\ne k}(x_k-x_j)}
+\]
+make every summand nonnegative. They must all vanish, proving uniqueness and optimality. This is the classical alternation argument with two different bounding functions, cf.\ \cite{DLMF,KVZ}.
+
+For $w_0=\sin(\pi/(2L))$ the bound at $x=0$ requires $C\ge w_0$. Let $w\uparrow w_0$ in the construction. With $s_0=1-w_0^2$ and $v_0=1-s_0x$ the limit is
+\[
+ F_0(x)=\frac{w_0^2(1-v_0)}{s_0 v_0}
+       \sin^2(L\arcsin\sqrt{v_0}),\qquad
+ P_0(x)=w_0\frac{1-F_0(x)}{1-x}.
+\]
+Indeed $c\to\infty$ and the squared sine is $(1-T_L(1-2v_0))/2$. Divisibility by $v_0$ and $F_0(1)=1$ give the polynomial degree bound. This formula also gives rational coefficients for rational $w_0$. The inequalities pass to the limit for $x<1$, then to $x=1$ by continuity. For $w\ge w_0$ use $(w/w_0)P_0$ since $R_w(x)/w$ decreases with $w$. The value at $x=0$ proves optimality.
+
+At $w=w_0$ the two slacks, with $r=\arcsin\sqrt{v_0}$, are
+\[
+ w_0-(1-x)P_0=\frac{w_0^3x\sin^2(Lr)}{v_0},\qquad
+ P_0-R_{w_0}=\frac{w_0^3x\cos^2(Lr)}{v_0(1-x)} .
+\]
+Any optimizer $Q$ satisfies $Q(0)=w_0$, so $D_0=(Q-P_0)/x$ has degree at most $L-2$. At the $L$ decreasing nodes given by $r=(i+1)\pi/(2L)$ for $0\le i<L$, $D_0$ is nonnegative for even $i$ and nonpositive for odd $i$. At $x=1$ the squared cosine vanishes to second order, giving contact after division by $1-x$. At $x=0$, $\pi/2-r=O(\sqrt x)$, so the active slack is $O(x^2)$. Dividing the corresponding inequality by $x$ gives the last sign by continuity. Interpolation at these $L$ nodes forces $D_0=0$.
+
+For $w>w_0$ every $(w/w_0)P_0-\varepsilon x$ with $0\le\varepsilon\le w(w^2-w_0^2)$ is optimal. Indeed $(w/w_0)R_{w_0}-R_w\ge w(w^2-w_0^2)x$ and the upper constraint is preserved.
+\end{proof}
+
+\subsection{The cost of using only the moments}
+
+For a probability law $\mu$ on $[0,1]$ set
+\[
+ M(\mu)=\left(\int x^j\,\dd\mu\right)_{j=0}^{L-1},\qquad
+ J(\mu)=\int\frac{\dd\mu(x)}{1-x}\in[1,\infty].
+\]
+
+An atom at $1$ makes $J$ infinite.
+\begin{thm}\label{nonlinear}
+Fix $L\ge2$ and $0<w\le1$. A real-valued function $S$ of the moments satisfying
+\[
+ \int R_w\,\dd\mu\ \le\ S(M(\mu))\ \le\ C J(\mu)
+ \qquad\text{for every probability law with } J(\mu)<\infty
+\]
+exists if and only if $C\ge C_L(w)$. No regularity or linearity is required of $S$.
+\end{thm}
+\begin{proof}
+Integrate a minimizing polynomial for sufficiency. If $w\ge w_0$, the point mass at zero requires $C\ge w=C_L(w)$. For $w<w_0$ take the alternating points $x_0,\dots,x_L$ from Theorem~\ref{optimal}. At each point assign mass
+\[
+ \lambda_i=\left|\prod_{j\ne i}(x_i-x_j)\right|^{-1}.
+\]
+The interpolation identity gives $\sum_i(-1)^i\lambda_i x_i^j=0$ for $0\le j<L$. The even and odd masses have equal totals. Normalize each group separately to probability measures $\mu$ and $\nu$ respectively. Then $M(\mu)=M(\nu)$, and the contacts give
+\[
+ \int R_w\,\dd\mu=\int P_*\,\dd\mu=\int P_*\,\dd\nu=C_L(w)J(\nu).
+\]
+Here $J(\mu)=\infty$. Push both laws forward by $x\mapsto tx$, $0<t<1$. Their moments of order $j<L$ are multiplied by $t^j$, so the two new laws still agree on the data and now have finite $J$. Thus $\int R_w(tx)\,\dd\mu(x)\le C\int(1-tx)^{-1}\,\dd\nu(x)$. Let $t\uparrow1$. The odd support stays away from $1$ and $R_w$ is continuous. This gives $C_L(w)J(\nu)\le C J(\nu)$ without passing to a limit in $S$.
+\end{proof}
+
+The general equivalence of polynomial and unrestricted rules here also follows from W\k{a}sowicz's polynomial separation theorem \cite[Theorem~2]{Was}. Use the interval $[0,1)$, degree $L-1$ and the two functions $R_w$ and $C/(1-x)$. On any $L+1$ distinct nodes the two alternating groups, normalized as above, have matching moments. Applying the rule with both assignments of the groups gives the two inequalities of his (6). Point masses give the single-point inequalities. A separating polynomial then satisfies \eqref{poly} by continuity after clearing the upper denominator. The proof above identifies the particular nodes that force the sharp cost. For additive moment comparisons see \cite[Appendix~A, (54)]{WY} and \cite[Lemma~25]{HJW}.
+
+\subsection{What one physical constraint changes}\label{sec:bound}
+Every Ising law satisfies $\int R_b\,\dd\mu_K\le1$ for every $0<b<1$, since each spin is at most one. This fact costs no further coefficient. To see its effect, take $L=2$ and $w=1/3$. The universal majorant $P_*=(1+8x)/3$ touches $R_w$ at $0,1$ and has cost $27/32$ at $x=7/16$. For Ising laws the average of $1$ and $P_*$ still bounds magnetization after integration, yet
+\[
+ \widetilde P(x)=\frac{2+4x}{3},\qquad
+ \max_{0\le x\le1}(1-x)\widetilde P(x)=\frac34<\frac{27}{32}.
+\]
+The following test identifies exactly which single auxiliary bounds allow such a gain. The distinction between a pointwise and an integrated lower constraint is essential.
+
+\begin{prop}\label{prop:bounded}
+Suppose $0<w<w_0$ and $0<b<1$. Let $\mu$ be the even contact law in the proof of Theorem~\ref{nonlinear}. Restrict the laws of that theorem by $\int R_b\,\dd\alpha\le1$. A rule with cost strictly below $C_L(w)$ exists on this class if and only if
+\begin{equation}\label{criterion}
+ \int R_b\,\dd\mu>1 .
+\end{equation}
+When \eqref{criterion} holds, a linear rule suffices. Its lower comparison holds even for the restricted laws with infinite $J$. For each fixed $L,w$ all sufficiently small $b>0$ satisfy \eqref{criterion}.
+\end{prop}
+\begin{proof}
+Let $\nu$ be the odd law. For $s_b=1-b^2$, partial fractions give
+\[
+ \sum_{i=0}^L\frac{R_b(x_i)}{\prod_{j\ne i}(x_i-x_j)}
+    =\frac{b s_b^L}{\prod_{i=0}^L(1-s_b x_i)}>0 .
+\]
+Thus $\int R_b\,\dd\nu<\int R_b\,\dd\mu$. If the latter is at most one, the dilated laws used above satisfy the restriction too, since $R_b$ increases in $x$. They still force cost at least $C_L(w)$.
+
+Conversely, let $E=\int(R_b-1)\,\dd\mu>0$ and $0<\delta<E/2$. Interpolate a polynomial $Q$ of degree at most $L-1$ at $x_1,\ldots,x_L$, omitting $x_0=1$, by
+\[
+ Q(x_i)=
+ \begin{cases}
+  1-R_b(x_i)+\delta,& i\ \text{even},\\
+  -\delta,& i\ \text{odd}.
+ \end{cases}
+\]
+Put $H=Q+R_b-1$. Matching moments gives $\int H\,\dd\mu=E+\int Q\,\dd\nu=E-\delta>\delta$. As $H=\delta$ at all even contacts except $1$, this implies $H(1)>\delta$. Hence $H$ is strictly positive on the zero set of $P_*-R_w$. Likewise $-(1-x)Q$ is strictly positive on the zero set of $C_L(w)-(1-x)P_*$. By compactness, for all sufficiently small $\varepsilon>0$ we have everywhere on $[0,1]$
+\[
+ P_*+\varepsilon Q+\varepsilon(R_b-1)>R_w,\qquad
+ (1-x)(P_*+\varepsilon Q)<C_L(w).
+\]
+Indeed each perturbation has the required sign near the finitely many zeros and the original slack has positive minimum off those neighbourhoods. Integrating the first inequality proves the claim for $P_*+\varepsilon Q$, while the second gives a strictly smaller uniform cost. Finally $\int R_b\,\dd\mu\ge\mu(\{1\})/b$.
+\end{proof}
+
+For instance, in the two-moment example the even law has mass $7/16$ at $1$ and the remaining mass at $0$. The left side of \eqref{criterion} is $(9b+7/b)/16$. Thus exactly $0<b<7/9$ allow an improvement, including $b=w=1/3$.
+
+For rational $w,b$ satisfying the strict test, rational coefficients and a rational positive multiplier can be found by enumeration. Strict slacks persist under small perturbations. After clearing positive denominators the two strict tests on $[0,1]$ reduce to univariate polynomial signs. This gives no uniform size of the gain as $L$ grows. For $w\ge w_0$ the point mass at zero remains admissible and forces cost $w$.
+
+There is a further reason to specify the information allowed. On a fixed lattice the first row $a_1=(1-y^d)/2$ already identifies $K$ \cite[p.~316]{Moussa}. If arbitrary functions on the realizable moment vectors are permitted, one can assign to each vector the true magnetization at that coupling. Its cost is at most $w$ since $(1-x)R_w\le w$, and $K=0$ forces equality. This assignment presupposes the very observable to be computed. Proposition~\ref{prop:bounded} uses only a known bound on it.
+
+\subsection{The classical reciprocal approximation behind the phase}
+In the first branch of \eqref{min} set $\rho=(1-c)/(1+c)$, $z=\e^{2ir}$ and $t=\cos(2r)$. Since
+\[
+ \frac{\sin r-\mathrm i c\cos r}{\sin r+\mathrm i c\cos r}
+       =-\frac{z-\rho}{1-\rho z},
+\]
+we have the exact identity
+\begin{equation}\label{residual}
+ \cos(2\phi)=-\Re\left(z^L\frac{z-\rho}{1-\rho z}\right)
+   =-\frac{T_{L+1}(t)-2\rho T_L(t)+\rho^2T_{L-1}(t)}
+              {1-2\rho t+\rho^2}.
+\end{equation}
+For $\rho\ne0$ this is, up to sign and reflection, the normalized error of best uniform degree-$L$ approximation to a reciprocal. Indeed set $\eta=-|\rho|$, $u=-\operatorname{sgn}(\rho)t$ and $a=-(\eta+\eta^{-1})/2>1$. Let $Q_L$ be the best approximant to $1/(a+u)$ on $[-1,1]$ and $E_L$ its uniform error. Substituting in \cite[Theorem~2.1, (2.6)--(2.7)]{KVZ} and using $T_j(-t)=(-1)^jT_j(t)$ gives
+\[
+ \cos(2\phi)=
+ \frac{(a+u)^{-1}-Q_L(u)}{E_L}
+ \begin{cases}-1,&\rho>0,\\(-1)^L,&\rho<0.\end{cases}
+\]
+For $\rho=0$ the expression in \eqref{residual} is simply $-T_{L+1}(t)$. The phase is also a rational Chebyshev function up to sign \cite[(1.5)--(1.9)]{BEZ}, with $L$ parameters tending to zero and one equal to $\rho$. See \cite{PT} for absolute and relative reciprocal approximation. Our choice of $c$ places the first interior extremum at $r=\theta$, where $\phi=0$. Restricting to $[\theta,\pi/2]$ leaves exactly the $L+1$ contacts used above. The vanishing of the excess at $x=1$ is essential to retain the first contact after division by $1-x$.
+
+\begin{cor}\label{rational}
+With $w=7/(6L)$ the polynomial $P_*$ has rational coefficients and $C_L(w)<1.3801/L$. The minimum over all fields satisfies
+\[
+ \min_{0<w\le1}C_L(w)=\frac{\sin(z_L/L)}{\sin^2 z_L},
+ \qquad \tan z_L=2L\tan(z_L/L),\quad 0<z_L<\pi/2 .
+\]
+In particular $L\min C_L(w)\to z_*/\sin^2 z_*$ where $\tan z_*=2z_*$ and $0<z_*<\pi/2$.
+\end{cor}
+\begin{proof}
+For the stated rational field parameter we have $7/6\le L\theta\le Lw/\sqrt{1-w^2}\le14/\sqrt{95}<\pi/2$. Setting $a=7/6$ gives
+\[
+ LC_L(w)\le\frac{a}{\sin^2 a}
+ \le \frac{a}{(a-a^3/6+a^5/120-a^7/5040)^2}<1.3801 .
+\]
+For the minimum set $z=L\theta$ in the first branch of \eqref{min} and differentiate. The ratio $\tan z/\tan(z/L)$ increases strictly from $L$ to infinity by strict decrease of $\sin u/u$ on $(0,\pi)$. Thus the unique interior stationary point is the minimum, also beating the second branch. Uniform convergence of $L\sin(z/L)/z$ to one gives the limiting minimum by multiplicative comparison. The optimized comparison factor need not yield an optimal interval for the lattice system.
+\end{proof}
+
+\paragraph{A connection with multigrid.}
+For odd $L=2k+1$, let $p(0)=1$ and $\deg p\le k$. Then
+\[
+ P(x)=w_0\frac{1-xp(1-x)^2}{1-x}
+\]
+is a polynomial of degree at most $2k$. The upper constraint in \eqref{poly} with $C=w_0$ is automatic. For $0<x<1$ the lower constraint reduces, with $u=1-x$, to $(w_0^2+s_0u)p(u)^2\le w_0^2$. By continuity these comparisons extend to the endpoints. Thus feasibility is equivalent to strict contractivity on $(0,1]$ with $up(u)^2/(1-p(u)^2)\le w_0^2/s_0$. The threshold formula for $F_0$ gives precisely this factorization with $p(u)=w_0 W_k(1-2w_0^2-2s_0u)$, where $W_k(\cos 2r)=\sin(Lr)/\sin r$ is the fourth-kind Chebyshev polynomial. Uniqueness of $P_0$ and $p(0)=1$ force this choice. The quotient attains its bound when $r=\pi/2$, i.e.\ $u=1$. The companion paper \cite[Theorem~1]{Companion} gives independent proofs by interpolation and the Riesz separation lemma and applies this optimizer to the multigrid V-cycle.
+
+\section{From subcritical susceptibility to distance from criticality}\label{sec:af}
+
+Let $0<K<K_c$ and $G(x)=\la\sigma_0\sigma_x\ra_{K,0}$. Use normalized integrals on $[-\pi,\pi]^d$. Write $\lambda(k)=2\sum_i(1-\cos k_i)$, $F=\widehat G$, $\mathcal B=\sum G^2$ and $X=\sum G$. The infrared bound \cite{FSS,FV} and the susceptibility inequality of Aizenman and Graham as given by Aizenman and Fern\'andez \cite[Eq.~(5.31)]{AF} yield
+\begin{equation}\label{af}
+ 0\le F\le\min(X,(K\lambda)^{-1}),\quad
+ \int F=1,\quad
+ (1+4dK\mathcal B)\frac{\dd X}{\dd K}\ge 2d X^2 .
+\end{equation}
+The coupling sum at a site is $2d$ and the bubble includes the origin. In \cite[Eq.~(10.38), Theorem 10.24]{FV} the vector dimension is one and the inverse temperature parameter is $K/2$ since $(\sigma_x-\sigma_y)^2=2-2\sigma_x\sigma_y$.
+
+Here are details of the subcritical limit. On a compact coupling interval below $K_c$, exponential decay at the largest coupling \cite{DCT} and Griffiths monotonicity give a cube $S$ of radius $R$ with
+\[
+ \sum_{u\in S,\,v\notin S,\,u\sim v}\tanh K\,G_{S,K}^{\rm free}(0,u)\le1/2 .
+\]
+On a sufficiently large torus $T$, the finite Simon--Lieb inequality \cite{DCT,Lieb} (see the proof of \cite[Lemma~2.7]{DCT} at zero field) bounds $G_T(0,z)$ for $z\notin S$ by this sum with $G_T(v,z)$ inserted in each term. Each step moves at most $R+1$ in the sup norm. Iteration on translates gives
+$G_T(0,z)\le2^{-\lfloor{\rm dist}_{T,\infty}(0,z)/(R+1)\rfloor}$.
+Local convergence by uniqueness therefore gives convergence of $X,\mathcal B$ and of the transforms along discrete momenta approaching a nonzero momentum.
+
+For the derivative of $X$ the Lebowitz inequality \cite{Leb} bounds the contribution from $z$ and the bond $(u,u+e_i)$ by
+$G_T(u)G_T(v)+G_T(u+e_i)G_T(v+e_i)$, writing $G_T(u)=G_T(0,u)$ and $v=z-u-e_i$. This has a summable exponential envelope in the two centred representatives $u,v$. Local convergence is uniform on the compact interval by applying uniqueness along every sequence of convergent couplings. The derivative sums thus converge uniformly as well.
+
+\begin{lem}\label{sus}
+For the simple-cubic lattice and $1/5\le K<K_c$,
+\begin{equation}\label{distance}
+ K_c-K\le\frac{23}{30X}+\frac{8\sqrt5}{3\pi^2\sqrt X}
+      <\frac{5}{6X}+\frac{61}{100\sqrt X}.
+\end{equation}
+\end{lem}
+\begin{proof}
+With $r=|k|$, the cubic dispersion satisfies $\lambda(k)^{-1}\le r^{-2}+3/20$. Indeed $1/(4\sin^2(x/2))-1/x^2$ increases on $(0,\pi]$ to $1/4-1/\pi^2<3/20$. Its derivative has the sign of $\sin^3 u-u^3\cos u$, $u=x/2$. The logarithmic derivative of $\sin^3u/(u^3\cos u)$ has the sign of $u(1+2\cos^2u)-3\sin u\cos u$, whose derivative is $4\sin u(\sin u-u\cos u)\ge0$. Now sum $k_i^2/(1+3k_i^2/20)\ge k_i^2/(1+3r^2/20)$.
+
+Put $b=3/(20K)$. Then $(F-b)_+\le\min(X,1/(Kr^2))$ and $F^2\le(F-b)_+^2+2bF$. Integrating the square of the minimum over $\R^3$, split at $r=(KX)^{-1/2}$, gives
+\[
+ \mathcal B\le\frac{2\sqrt X}{3\pi^2 K^{3/2}}+\frac{3}{10K}.
+\]
+It follows from \eqref{af} that $\dd K/\dd X\le(23/30)X^{-2}+(4\sqrt5/(3\pi^2))X^{-3/2}$. Integrate up to any larger subcritical coupling, enlarge the integral in $X$ to infinity, then send the larger coupling to $K_c$.
+\end{proof}
+
+\section{The explicit cubic interval}\label{sec:bracket}
+
+Let $a=\tfrac14\log(9/4)=\atanh(1/5)$ and $b=\tfrac14\log(11/4)$. Then $1/5<a\le K_c\le b<0.253$. For the lower estimate, the high-temperature path bound in a finite free box counts walks without immediate reversals. Thus for $(2d-1)\tanh K<1$ the zero-field susceptibility at any site is at most
+$1+2d\tanh K/(1-(2d-1)\tanh K)$. GHS bounds its magnetization by $h$ times this number. Positive-field uniqueness and then $h\downarrow0$ give $m_+=0$. Appendix~A verifies the upper estimate by integrating the infrared bound.
+
+Use $U$ from \eqref{both} for the rational choice in Corollary~\ref{rational}. For $K\in[a,b]$ write $u=U(K)>0$ and $v=1.3801/(Lu)$. We claim
+\begin{equation}\label{pointwise}
+ K\sqrt{(1-u^2)_+}\le K_c\le K+\tfrac56v+\tfrac{61}{100}\sqrt v .
+\end{equation}
+For $K>K_c$, Duminil-Copin and Tassion \cite[Theorem 2.1]{DCT} give $m_+^2\ge 1-(K_c/K)^2$, implying the lower bound. For $K<K_c$, \eqref{both} gives $1/X\le v$, so Lemma~\ref{sus} gives the upper bound. In each case the other inequality is immediate.
+
+\begin{proof}[Proof of Theorem~\ref{interval} in dimension three]
+Set $z=L^{-2/5}$. If $z\ge0.059$ take $I_N=[a,b]$ since $b-a<0.053<0.9\cdot0.059$. Otherwise take $q=(6/5)L^{-1/5}$, so $q^2=(36/25)z<1$. Choose $A,B$ in the following order.
+\begin{enumerate}
+\item If $U(a)\ge q$, take $A=B=a$.
+\item Otherwise, if $U(b)\le q$, take $A=B=b$.
+\item In the remaining case start at $A=a$, $B=b$. Bisect in $y$, retaining $U(A)\le q\le U(B)$, for $6+\lceil\log_2 L\rceil$ steps, stopping with $A=B$ if equality is found.
+\end{enumerate}
+The test compares $L U(K)^5$ with $(6/5)^5$ in rational arithmetic. The initial $y$ endpoints are $4/9,4/11$. Since $|\dd K/\dd y|\le11/16$, the resulting gap is
+$B-A\le (11/16)(8/99)/(64L)=1/(1152L)<0.001z$.
+With $d_0=1.3801\cdot5/6$ and $V=1.3801/(Lq)=d_0z^2$, return
+\begin{equation}\label{output}
+ I_N=[a,b]\cap
+ \left[A\sqrt{1-q^2},\quad B+\tfrac56V+\tfrac{61}{100}\sqrt V\right].
+\end{equation}
+Use \eqref{pointwise} at $A$ for the lower estimate when $U(A)\le q$ and at $B$ for the upper estimate when $U(B)\ge q$. In the exceptional cases $A=a$ or $B=b$ the corresponding endpoint is already justified by the starting interval. No monotonicity of $U$ is needed.
+
+Apart from the gap $B-A$, the uncut length divided by $z$ is bounded by
+\[
+ \frac{0.253(36/25)}{1+\sqrt{1-(36/25)z}}
+     +\frac{61}{100}\sqrt{d_0}+\frac56d_0z
+ <\frac{168088103}{187200000}<0.897907,
+\]
+using $\sqrt{1-(36/25)z}>0.95$ and $\sqrt{d_0}<1.073$. Including the gap still permits rounding each endpoint outwards by at most $0.0005z$ while retaining the claimed width. Intersections with previous intervals can make the output nested.
+\end{proof}
+
+\subsection{What 34 coefficients tell us}\label{sec:use}
+The two sides of \eqref{both} are useful even when there are too few rows to narrow the interval. For example, take $y=9/20$, so $K=\tfrac14\log(20/9)<a$ is certainly subcritical. With $N=34$ and $w=1/30$, exact rational evaluation of the table of Li, Li, Qi and Sun \cite{data} gives
+\[
+  5.0874<\sum_{j=0}^{34} a_j(y)<5.0875,\qquad
+  0.5366090830<U(K)<0.5366090831 .
+\]
+Summing the moments directly gives the first expression as a lower bound on $X$, by the geometric series. The same data with the new weights give
+\[
+  \chi(K)\ge U(K)/C_{35}(1/30)>13.61,\qquad
+  m(K,\atanh(1/30))<0.53661 .
+\]
+The susceptibility bound more than doubles, without estimating the missing tail. These numerical examples use the cited rows as input.
+
+For $K_c$ the situation is different. The small-order branch returns $[a,b]$ through $L=1182$. The rational rounding in Section~\ref{round} gives $[14191/70000,22129/87500]$ at $N=34$. Separate finite certificates already give much narrower numerical enclosures \cite{Cert,Qiu}. Theorem~\ref{interval} gives a sufficient order for any target width. For example, $N=24\,300\,000$ suffices for width below $10^{-3}$. This is far beyond the available example. A better method could require many fewer rows.
+
+\subsection{How critical field information changes the rate}\label{sec:outrate}
+Suppose an estimate $m(K_c,h)\le f(h)$ is available at $h_L=\atanh(1/L)$. Write $U_H$ for the integral of the rescaled Hou polynomial in Section~\ref{sec:one}. Since $Lh_L>1$, for $K\le K_c$ we have
+\[
+ U_H(K)\le \coth^2(Lh_L)m(K,h_L)<\tfrac74 f(h_L).
+\]
+Choose $q$ strictly above this last bound and of the same order, with $q<1$. Bisect as before using $U_H$. If $U_H(b)\le q$ take $A=B=b$. Otherwise $U_H(B)\ge q$ forces $B>K_c$. In either case
+\[
+ K_c\in[A\sqrt{1-q^2},B],\qquad
+ B-A\sqrt{1-q^2}\le (B-A)+bq^2 .
+\]
+This works in each dimension with its own starting bracket. Since $L^{-1}\le h_L\le 2/L$, a rational threshold of the required order suffices. Hou's critical bounds \cite{HouI} are of orders $h^{1/5}$ in dimension three, $(h(1+\log(1/h)))^{1/3}$ in four and $h^{1/3}$ above four. Thus his two estimates together yield the powers in Theorem~\ref{interval}.
+
+In dimension three a power saving would carry through this last argument. For example, the recent preprint estimates \cite[Proposition~3.5, (3.8)]{LMX} and \cite[Theorem~A]{Wang} (see also \cite[Corollary~1.2]{Hub}) give the following implication. We recall the field estimate from \cite[Section~6.3]{Spin}. A critical bubble in a cube of radius $r$ bounded by $O(r^{1-\delta})$ and axial correlations bounded by $O(r^{-1-\delta/2})$, $0<\delta<1$, give
+\[
+ m(K_c,h)=O\big((hr^{1-\delta})^{1/3}+r^{-1/2-\delta/4}\big).
+\]
+Taking $r=\lceil h^{-4/(10-\delta)}\rceil$ gives a field bound of order $h^\rho$ with $\rho=(2+\delta)/(10-\delta)>1/5$, hence an interval of order $L^{-2\rho}$ by the preceding argument. This implication supplies no numerical threshold without the constants and range of the field bound. The explicit interval \eqref{output} uses neither of these recent estimates.
+
+\section{Dimensions four and above}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{interval}]
+For $d\ge4$ take $a=\atanh(1/(2d-1))$ by the same path count. One can take $b=\tfrac14\log 3$ since adding couplings only lowers the critical point and the cubic estimate applies. Write $t=\|k\|_\infty/\pi$, so the normalized distribution function of $t$ is $t^d$ on $[0,1]$. Since $\lambda\ge4t^2$, for $K\ge a$ and $A_d=(2d-1)/4>1$,
+\[
+ \mathcal B\le A_d^2\int_0^1\min(X,t^{-2})^2\,d(t^d)
+ \le A_d^2\begin{cases}1+2\log X,&d=4,\\ d/(d-4),&d>4.\end{cases}
+\]
+As $K_c<1/2$, \eqref{af} gives $\dd K/\dd X\le(1/(2d)+\mathcal B)/X^2$. Therefore
+\[
+ K_c-K\le\begin{cases}
+ \big[1/8+A_d^2(3+2\log X)\big]/X,&d=4,\\
+ \big[1/(2d)+A_d^2d/(d-4)\big]/X,&d>4 .
+ \end{cases}
+\]
+Both functions of $X$ decrease on $[1,\infty)$. Put $j=1+\lfloor\log_2 L\rfloor$ if $d=4$ and $j=1$ otherwise. Set $q=(j/L)^{1/3}$. When $q\ge1$ or $Lq/1.3801<1$ simply use the starting interval. Otherwise choose $A,B$ by the same cases, comparing $LU(K)^3$ with $j$ and bisecting to a gap $O(1/L)$. Use the lower endpoint in \eqref{output} and take the upper endpoint to be $B$ plus the displayed expression evaluated at $X=Lq/1.3801$, clipped at $b$. Indeed whenever the upper estimate is needed and $B<K_c$, $U(B)\ge q$ implies $\chi(B)\ge Lq/1.3801$. The ordered-side loss is at most $bq^2$. The subcritical loss is $O_d(j/(Lq))=O_d(q^2)$. The bisection gap is smaller in order, proving the claimed rates.
+\end{proof}
+
+\section{Computing rational endpoints in dimension three}\label{round}
+Here are details of outward rounding for \eqref{output}. Put $D=10^4L$.
+Each $K=-\tfrac14\log y$ is one half of the series for
+$\atanh t$, $t=(1-y)/(1+y)$. When $n$ is the first omitted odd index,
+the tail is bounded by $t^n/(2n(1-t^2))$. Sum until this bound is at most
+$1/D$ to enclose each logarithmic endpoint, including $a,b$.
+
+On the grid $i/D$ in $[0,1]$, bracket $\sqrt{1-q^2}$, $V$ and $\sqrt V$
+between successive points by binary search. A grid point $r$ lies at
+or below the respective target exactly when
+\[
+ L^2(1-r^2)^5\ge(6/5)^{10},\qquad
+ L^4r^5\le d_0^5,\qquad L^4r^{10}\le d_0^5 ,
+\]
+respectively. These tests are used only in the large-order branch,
+where all three targets lie strictly between zero and one.
+
+Use lower approximations in the left endpoint and upper approximations
+in the right endpoint, intersect with the outward enclosure of $[a,b]$,
+then round outwards once more to the grid. Before this last rounding,
+the lower endpoint has moved at most $2/D$ since both factors are at
+most one, and the upper at most $(1+5/6+0.61)/D$. Taking a maximum or
+minimum preserves the larger error bound. After rounding, each error is
+less than $4/D\le0.0004z$. This also suffices in the small-order branch
+since $0.053/0.059+0.0008<0.9$. The number of sign tests in
+Theorem~\ref{interval} excludes the work of generating or evaluating
+the coefficient polynomials.
+
+\appendix
+\section{A rational check of the starting upper bound}
+
+For $d=3$, \eqref{af} gives $K_c\le\int1/\lambda$. Set $\varphi=1-\lambda/6$. Symmetry under translation by $(\pi,\pi,\pi)$, followed by monotone convergence, gives
+\[
+ \int\frac1\lambda=\frac16\sum_{n\ge0}\int\varphi^{2n},
+ \qquad
+ \int\varphi^{2n}=\frac{\binom{2n}n}{36^n}
+ \sum_{j=0}^n\binom nj^2\binom{2j}j .
+\]
+The second formula counts closed walks with equal positive and negative step counts in each direction and uses Vandermonde's identity. For $r=|k|$, the dispersion estimate in Lemma~\ref{sus} gives $\lambda\ge(320/323)\min(r^2,1/16)$. On $\varphi\ge0$ use $\varphi^{2n}\le\e^{-n\lambda/3}$ and double by symmetry. Bound the contribution from $r\le1/4$ by a Gaussian integral on $\R^3$ and the rest by the uniform estimate there. For $n\ge1000$ this gives
+\[
+ \int\varphi^{2n}\le 2\left(\frac{969}{1280\pi n}\right)^{3/2}
+      +2\e^{-20n/969}<0.238n^{-3/2}.
+\]
+Indeed $2(969/(1280\cdot3.14))^{3/2}<0.237$, while $2n^{3/2}\e^{-20n/969}$ decreases in this range from a value below $64000/(2.7)^{20}<0.001$. Exact summation through $n=1000$ gives a partial integral below $0.2502728337$. The remaining integral is at most $0.238/(3\sqrt{1000})$, so the total is below $0.2528<b$.
+
+\section{Reproducible checks}
+The accompanying script \texttt{constants.py} verifies the integral and susceptibility constants using integer and rational arithmetic. The script \texttt{kernel.py} constructs the majorant at $w=7/(6L)$ for $L=2,\ldots,37$ and $L=48,64,100$, checks both cancellations and evaluates $U$ on the table in \cite{data}. For that table's polynomials $P_j(y)=\sum_k b_{j,k}y^k$, the conversion is $a_j(y)=2((1-y)/4)^jP_j(y)$ for $j\ge1$.
+
+The script \texttt{kernel.py} also checks the $L=2$ moment example, verifies the sign logic on test polynomials and runs the bisection separately on the 34 rows. The small-order branch of Theorem~\ref{interval} skips that step. The function \texttt{from\_moments} returns outward rational endpoints given a routine for exact moment evaluation. The tests of the large-order branch use synthetic functions to check the arithmetic. They make no assumption about the physical realizability of such functions.
+
+The same script checks the signed reciprocal-error identity using \cite[(2.6)--(2.7)]{KVZ} at $c=1/3,1,3$ for $L=2,\ldots,24$, including the polynomial case $c=1$. After clearing the common linear denominator the two expressions have degree at most $L+1$ in $v$. Comparison at $v=j/(L+1)$ for $0\le j\le L+1$ therefore tests identities of polynomials in exact arithmetic. The proofs above are independent of these finite checks.
+
+The independent calculation in \texttt{finite.py} expands $(\cos r+\mathrm i\sin r)^{35}$ by the binomial theorem in place of the Chebyshev recurrence. It evaluates $U/C$ as $\sum_{j=1}^{35}[x^j]F(x)\sum_{i<j}a_i$, using $F(1)=1$. Both calculations use the same external table and check its digest. Neither regenerates the data from lattice configurations.
+
+\paragraph{Scope of the Lean proofs.}
+Lean verifies Theorems~\ref{optimal} and~\ref{nonlinear} and Corollary~\ref{rational} without Ising hypotheses. For Theorem~\ref{interval} it proves the deduction from explicit physical inputs. The verified steps include the cubic Fourier integrals, the sum over returning walks, bisection and outward rounding. The cubic algorithm returns rational endpoints for a supplied table. Its rounding scheme may give different endpoints from the Python implementation. In higher dimensions the endpoints are real.
+
+The inputs include finite Lee--Yang factorization, thermodynamic limits, identification of the supplied rows, monotonicity, the path and phase bounds, and the infrared and susceptibility inequalities. Their applicability to the model is justified in the paper using the cited results. Lean verifies the two-moment example of Section~\ref{sec:bound}. The general proof of Proposition~\ref{prop:bounded}, the comparison with classical approximation formulas and the alternative rate argument in Section~\ref{sec:outrate} are written arguments outside the formalization. A separate Lean file verifies the transformation to the multigrid polynomial.
+
+\paragraph{Contributions and AI disclosure.}
+K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt plus 0.25pt}\setlength{\parsep}{0pt}
+\bibitem{AF} M. Aizenman and R. Fern\'andez. \href{https://webspace.science.uu.nl/~ferna107/papers/_86_Aiz_Fern_highd.pdf}{On the critical behavior of the magnetization in high-dimensional Ising models}. J. Stat. Phys. \textbf{44} (1986), Eq.~(5.31), p.~434.
+\bibitem{BDM} J.~D. Bessis, J.~M. Drouffe and P. Moussa. Positivity constraints for the Ising ferromagnetic model. \doiref{10.1088/0305-4470/9/12/015}{J. Phys. A \textbf{9} (1976), 2105--2124}.
+\bibitem{BEZ} P. Borwein, T. Erd\'elyi and J. Zhang. Chebyshev polynomials and Markov--Bernstein type inequalities for rational spaces. \doiref{10.1112/jlms/50.3.501}{J. London Math. Soc. \textbf{50} (1994), 501--519}. \href{https://people.tamu.edu/~terdelyi/papers-online/BEZrat.pdf}{Author version}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/3.11}{Section 3.11, approximation techniques}.
+\bibitem{DCT} H. Duminil-Copin and V. Tassion. A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model. \arx{1502.03050}, with \href{https://doi.org/10.1007/s00220-018-3118-8}{correction}.
+\bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer. \href{https://math.caltech.edu/SimonPapers/65.pdf}{Infrared bounds, phase transitions and continuous symmetry breaking}. Commun. Math. Phys. \textbf{50} (1976), 79--95.
+\bibitem{FV} S. Friedli and Y. Velenik. \emph{Statistical Mechanics of Lattice Systems}, Chapters 3 and \href{https://www.unige.ch/~velenik/smbook/Reflection_Positivity.pdf}{10}. Cambridge University Press, 2017.
+\bibitem{GHS} R.~B. Griffiths, C.~A. Hurst and S. Sherman. Concavity of magnetization of an Ising ferromagnet in a positive external field. J. Math. Phys. \textbf{11} (1970), 790--795.
+\bibitem{HJW} Y. Han, J. Jiao and T. Weissman. Local moment matching: A unified methodology for symmetric functional estimation and distribution estimation under Wasserstein distance. \href{https://proceedings.mlr.press/v75/han18b.html}{Proc. Mach. Learn. Res. \textbf{75} (2018), 3189--3221}. Numbering follows \arx{1802.08405}.
+\bibitem{Spin} K. H\"ubner. Uniform absolute convergence of high-field expansions for cubic Ising spin correlations. \hexcite{2612.05622v1} (2026).
+\bibitem{Hub} K. H\"ubner. Strict relative bubble growth and spin decay in the three-dimensional Ising model. \hexcite{2612.02410v2} (2026).
+\bibitem{Cert} K. H\"ubner. Two finite certificates for the critical coupling of the simple-cubic Ising model. \hexcite{2612.04854v1} (2026).
+\bibitem{Companion} K. H\"ubner. An exact extremal polynomial for the multigrid V-cycle bound of Lottes. \href{https://github.com/huebner21/lottes-optimal-polynomial/blob/c585271b101a18014f8c077efe5068a20796b476/Paper/Polynomial-smoothing.pdf}{Manuscript and proofs} (2026), \href{https://github.com/huebner21/lottes-optimal-polynomial/tree/c585271b101a18014f8c077efe5068a20796b476/Lean}{Lean sources}.
+\bibitem{HouI} X.-J. Hou. Two-sided bounds on the Ising critical point from one magnetization coefficient. \href{https://github.com/certainpineapple/Ising-in-a-field/blob/6506d52070cd1eeb580d82796dd1a1e8c7e663dd/papers/interval/main.tex}{Manuscript A01} (2026), \href{https://github.com/certainpineapple/Ising-in-a-field/blob/6506d52070cd1eeb580d82796dd1a1e8c7e663dd/papers/interval/field.tex#L23-L49}{critical field estimate}.
+\bibitem{HouQ} X.-J. Hou. Local expansions and positive-temperature order for the Ising model on lattices and carpets. \href{https://github.com/certainpineapple/Ising-in-a-field/blob/c03c196590d1fe884257690859237d558f2b5201/paper/carpets/moments.tex#L75-L101}{Local moments and pressure bounds}, archived quadrature proposition (2026).
+\bibitem{HouP} X.-J. Hou. How many terms recover a critical Ising correlation? A limit law for the order of the field expansion. \href{https://github.com/certainpineapple/Ising-in-a-field/blob/6506d52070cd1eeb580d82796dd1a1e8c7e663dd/papers/recovery/pressure.tex}{Manuscript A30, pressure at the same coefficient budget} (2026).
+\bibitem{GKS} D. G. Kelly and S. Sherman. General Griffiths' inequalities on correlations in Ising ferromagnets. J. Math. Phys. \textbf{9} (1968), 466--484.
+\bibitem{KVZ} J.~K. Kraus, P.~S. Vassilevski and L.~T. Zikatanov. Polynomial of best uniform approximation to $x^{-1}$ and smoothing in two-level methods. \doiref{10.2478/cmam-2012-0026}{Comput. Methods Appl. Math. \textbf{12} (2012), 448--468}. Numbering follows \arx{1002.1859}.
+\bibitem{Leb} J.~L. Lebowitz. \href{https://sites.math.rutgers.edu/~lebowitz/PUBLIST/jll.pub_101.pdf}{GHS and other inequalities}. Commun. Math. Phys. \textbf{35} (1974), 87--92.
+\bibitem{LY} T.~D. Lee and C.~N. Yang. Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model. \doiref{10.1103/PhysRev.87.410}{Phys. Rev. \textbf{87} (1952), 410--419}.
+\bibitem{Lieb} E.~H. Lieb. A refinement of Simon's correlation inequality. Commun. Math. Phys. \textbf{77} (1980), 127--135.
+\bibitem{LLQS} J. Li, Y. Li, Y. Qi and H.-Y. Sun. An exact solution to the three-dimensional Ising model: the arithmetic construction. \arx{2612.31314}.
+\bibitem{data} J. Li, Y. Li, Y. Qi and H.-Y. Sun. \href{https://github.com/DavetheSlayer/3d-ising-formalization-evidence/blob/3c6e9293e33e4cb5f704ebbdc4cbae9515d0adb4/data/b_nk_n1_to_34.csv}{Data for rows 1--34}, accompanying \cite{LLQS}.
+\bibitem{LMX} X. Li, W. Mei and A. Xia. Scaling relations for the three-dimensional Ising model. \arx{2612.27027v1}.
+\bibitem{Moussa} P. Moussa. Probl\`eme diophantien des moments et mod\`ele d'Ising. \href{https://www.numdam.org/item/AIHPA_1983__38_4_309_0/}{Ann. Inst. H. Poincar\'e Phys. Th\'eor. \textbf{38} (1983), 309--348}.
+\bibitem{PT} G. Plonka and M. Tasche. Fast computation of best approximation polynomials for the reciprocal function. \doiref{10.1007/s11075-026-02364-1}{Numer. Algorithms (2026)}.
+\bibitem{Qiu} Z. Qiu. Upper and lower bounds for the critical point of the three-dimensional Ising model. \arx{2611.31872}.
+\bibitem{VTB} W. Van Assche, G. Turchetti and D. Bessis. On the nature of the Lee--Yang measure for Ising ferromagnets. \doiref{10.1007/BF01010573}{J. Stat. Phys. \textbf{43} (1986), 85--108}.
+\bibitem{Wang} G. Wang. Strict infrared decay, non-Gaussianity and rotational invariance in the critical three-dimensional Ising model. \hexcite{2612.02303v2} (2026).
+\bibitem{Was} S. W\k{a}sowicz. Polynomial selections and separation by polynomials. \doiref{10.4064/sm-120-1-75-82}{Studia Math. \textbf{120} (1996), 75--82}. \arx{0807.4061}.
+\bibitem{Wat} Y. Watanabe. A covering conjecture for the first Lee--Yang zero of the ferromagnetic Ising model. \arx{2612.02542}.
+\bibitem{WY} Y. Wu and P. Yang. Chebyshev polynomials, moment matching, and optimal estimation of the unseen. \arx{1504.01227}.
+\end{thebibliography}
+\end{document}

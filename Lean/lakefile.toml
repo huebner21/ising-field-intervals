@@ -1,0 +1,14 @@
+name = "FieldEnclosures"
+version = "0.1.0"
+defaultTargets = ["Field"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.0"
+
+[[lean_lib]]
+name = "Alternation"
+
+[[lean_lib]]
+name = "Field"
